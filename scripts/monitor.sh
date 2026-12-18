@@ -1,6 +1,8 @@
 #!/bin/bash
 
-LOG_FILE="/var/log/company-infrastructure-monitor.log"
+LOG_FILE="$HOME/company-infrastructure-monitor.log"
+exec >> "$LOG_FILE" 2>&1
+
 APP_URL="http://127.0.0.1/health"
 
 echo "-----------------------------------"
