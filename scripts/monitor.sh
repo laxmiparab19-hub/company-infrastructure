@@ -29,6 +29,10 @@ fi
 CPU=$(awk '{print $1}' /proc/loadavg)
 echo "CPU Load: $CPU"
 
+if awk -v cpu="$CPU" 'BEGIN {exit !(cpu > 2.0)}'; then
+    echo "WARNING: CPU load is above 2.0"
+fi
+
 #Check application health
 if curl -fs5 "$APP_URL"; then 
     echo "Application Status: HEALTHY"
