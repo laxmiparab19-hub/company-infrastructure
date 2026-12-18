@@ -2,6 +2,12 @@
 set -e 
 
 echo "Starting Company Infrastructure setup..."
+if [ ! -f "app/app.py" ] || [ ! -f "app/requirements.txt" ] || [ ! -f "config/company-infrastructure.service" ] || [ ! -f "config/nginx.conf" ]; then
+    echo "ERROR: Required project files are missing."
+    exit 1
+fi
+
+echo "Project files verified."
 
 #Update system packages 
 sudo apt update 
