@@ -1,0 +1,14 @@
+[Unit]
+Description=Company Infrastructure Flask Application
+After=network.target 
+
+[Service]
+User=companyapp
+Group=companyapp
+WorkingDirectory=/opt/company-infrastructure
+EnvironmentFile=/opt/company-infrastructure/config/company/-infrastructure-env
+ExecStart=/opt/company-infrastructure/.venv/bin/gunicorn --workers 2 --bind 127.0.0.1:5000 app.app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

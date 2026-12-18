@@ -1,0 +1,38 @@
+#!/bin/bash
+
+LOG_FILE="/var/log/company-infrastructure-monitor.log"
+APP_URL="http://127.0.0.1/health"
+
+echo "-----------------------------------"
+echo "Monitoring started: $(date)"
+echo "-----------------------------------"
+
+#Check disk usage
+DISK=$(df / | awk 'NR==2 {print $5}' | tr -d '%')
+echo "Disk Usage: ${DISK}%"
+
+if [ "$DISK" -gt 80  ]; then 
+    echo "WARNING: Disk usage is above 80%"
+fi
+
+#Check memory usage 
+MEMORY=$(free | awk '/Mem:/ {printf "%.0f", $3/$2 * 100}')
+echo "Memory Usage: ${MEMORY}%"
+
+if [ "$MEMORY" -gt 80 ]; then
+    echo "WARNING: Memory usage is above 80%"
+fi
+
+#Check CPU load
+CPU=$(awk '{print $1}' /proc/loadavg)
+echo "CPU Load: $CPU"
+
+#Check application health
+if curl -fs5 "$APP_URL"; then 
+    echo "Application Status: HEALTHY"
+else 
+    echo "WARNING: Application health check FAILED"
+fi
+
+echo "Monitoring complted: $(date)"
+echo "--------------------------------------"
