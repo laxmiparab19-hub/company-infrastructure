@@ -1,7 +1,7 @@
 #Company Infrastructure - DevOps 1 End Term Project 
 
 ###Project Overview
-This project demonstrates how a simple Flask web application can be deployed and managed on an Ubuntu  server using DevOps practices.
+This project demonstrates automated deployment and management of a Flask web application on Ubuntu using DevOps tools.
 
 This application is served using Gunicorn as  the application server and Nginx as a reverse proxy. Systemd manages the application as a background service 
 
