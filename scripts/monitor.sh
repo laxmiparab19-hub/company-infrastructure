@@ -34,7 +34,7 @@ if awk -v cpu="$CPU" 'BEGIN {exit !(cpu > 2.0)}'; then
 fi
 
 #Check application health
-if curl -fs5 "$APP_URL"; then 
+if curl -fsS "$APP_URL"; then 
     echo "Application Status: HEALTHY"
 else 
     echo "WARNING: Application health check FAILED"
